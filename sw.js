@@ -1,13 +1,13 @@
 // لحظة service worker: offline app shell + fast repeat loads.
 // API calls always go to the network (live hospital data).
-const CACHE = 'lahza-v4';
+const CACHE = 'lahza-v5';
 const CORE = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './pwa-192x192.png',
+  './pwa-512x512.png',
 ];
 
 self.addEventListener('install', (event) => {
