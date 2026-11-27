@@ -1,6 +1,6 @@
 // لحظة service worker: offline app shell + fast repeat loads.
 // API calls always go to the network (live hospital data).
-const CACHE = 'lahza-v2';
+const CACHE = 'lahza-v3';
 const CORE = [
   '/',
   '/index.html',
@@ -35,6 +35,22 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.pathname.startsWith('/api/')) return; // live data, never cached
+
+  // App code: network-first so deploys reach users immediately.
+  if (url.origin === self.location.origin && /\.(js|css|html)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then(
