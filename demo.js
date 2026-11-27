@@ -14352,7 +14352,40 @@ out center tags ${nt};`, i = null;
 		i = await a.json();
 		break;
 	} catch {}
-	if (!i) throw Error("all overpass endpoints failed");
+	if (!i) {
+		let r = `${t - .12},${e + .11},${t + .12},${e - .11}`, i = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=hospital&viewbox=${r}&bounded=1&limit=40`);
+		if (!i.ok) throw Error("nominatim failed");
+		let a = await i.json(), o = [], s = /* @__PURE__ */ new Set();
+		for (let e of a) {
+			if (e.category !== "amenity" || e.type !== "hospital") continue;
+			let t = Number(e.lat), r = Number(e.lon);
+			if (!isFinite(t) || !isFinite(r) || n.some((e) => it(Number(e.lat), Number(e.lng), t, r) < .15)) continue;
+			let i = (e.display_name || "").split(",").map((e) => e.trim()), a = (i[0] || "").split(";")[0].trim() || "مستشفى قريب (بيانات ناقصة)";
+			if (s.has(a)) continue;
+			s.add(a);
+			let c = i.slice(1, 3).join("، ");
+			if (o.push({
+				id: 95e4 + o.length + 1,
+				name_ar: a,
+				area_ar: c,
+				address_ar: c,
+				lat: t,
+				lng: r,
+				icu_price_per_day: 0,
+				insurance_amount: 0,
+				services: "",
+				image_url: "",
+				price_updated_at: "",
+				is_active: !0,
+				has_emergency: !1,
+				has_icu: !1,
+				source: "osm",
+				icu_unconfirmed: !0,
+				emergency_unconfirmed: !0
+			}), o.length >= nt) break;
+		}
+		return o;
+	}
 	let a = i.elements ?? [], o = [], s = /* @__PURE__ */ new Set();
 	for (let e of a) {
 		let t = e.lat ?? e.center?.lat, r = e.lon ?? e.center?.lon;
