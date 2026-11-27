@@ -15225,7 +15225,7 @@ var vt = ({ hospitals: e, loadingHospitals: t, hospitalsError: n, userLocation: 
 		return t.length === 0 ? null : (t.sort((e, t) => t.localeCompare(e)), t[0]);
 	}, [e]), D = (0, x.useMemo)(() => {
 		let t = g.trim().toLowerCase(), n = e.filter((e) => {
-			let n = v === "الكل" || e.area_ar.includes(v) || e.address_ar.includes(v), r = b === "الكل" || b === "طوارئ" && e.has_emergency || b === "رعاية مركزة" && e.has_icu, i = !t || e.name_ar.toLowerCase().includes(t) || e.area_ar.toLowerCase().includes(t) || e.address_ar.toLowerCase().includes(t);
+			let n = v === "الكل" || e.area_ar.includes(v) || e.address_ar.includes(v), r = b === "الكل" || b === "طوارئ" && (e.has_emergency || e.emergency_unconfirmed) || b === "رعاية مركزة" && (e.has_icu || e.icu_unconfirmed), i = !t || e.name_ar.toLowerCase().includes(t) || e.area_ar.toLowerCase().includes(t) || e.address_ar.toLowerCase().includes(t);
 			return n && r && i;
 		});
 		return r && n.sort((e, t) => (e.distanceKm ?? Infinity) - (t.distanceKm ?? Infinity)), n;
