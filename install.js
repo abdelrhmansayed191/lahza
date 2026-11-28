@@ -134,6 +134,32 @@
     document.body.appendChild(btn);
   }
 
+  // شاشة البداية بتغطي الشاشة؛ نستنى لحد ما تختفي قبل ما نظهر زر التثبيت.
+  function splashVisible() {
+    try {
+      var els = document.body.getElementsByTagName('*');
+      for (var i = 0; i < els.length; i++) {
+        var z = els[i].style && els[i].style.zIndex;
+        if (z && Number(z) > 1000000) return true;
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    return false;
+  }
+
+  function whenSplashGone(cb) {
+    var tries = 0;
+    (function tick() {
+      if (!splashVisible() || tries > 25) {
+        cb();
+        return;
+      }
+      tries++;
+      setTimeout(tick, 400);
+    })();
+  }
+
   function start() {
     if (started) return;
     started = true;
@@ -143,7 +169,7 @@
   window.addEventListener('beforeinstallprompt', function (event) {
     event.preventDefault();
     deferredPrompt = event;
-    start();
+    whenSplashGone(start);
   });
 
   window.addEventListener('appinstalled', function () {
@@ -153,10 +179,10 @@
   });
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    setTimeout(start, 3400);
+    whenSplashGone(start);
   } else {
     window.addEventListener('load', function () {
-      setTimeout(start, 3400);
+      whenSplashGone(start);
     });
   }
 })();
