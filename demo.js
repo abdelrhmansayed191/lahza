@@ -14333,6 +14333,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	"https://overpass.private.coffee/api/interpreter"
 ], tt = 15e3, nt = 60;
 async function rt(e, t, n) {
+	return [];
 	let r = `[out:json][timeout:25];
 (
   node(around:${tt},${e},${t})["amenity"="hospital"];
@@ -15308,7 +15309,7 @@ var vt = ({ hospitals: e, loadingHospitals: t, hospitalsError: n, userLocation: 
 					className: "flex flex-wrap items-center gap-2",
 					role: "group",
 					"aria-label": "تصفية المستشفيات",
-					children: ["رعاية مركزة", "طوارئ"].map((e) => /* @__PURE__ */ (0, I.jsx)("button", {
+					children: ["الكل", "رعاية مركزة", "طوارئ"].map((e) => /* @__PURE__ */ (0, I.jsx)("button", {
 						type: "button",
 						onClick: () => ee(e),
 						className: `min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${b === e ? "bg-[#1E4FBF] text-white shadow-sm" : "bg-white text-[#12337F] border border-[#CFE0FA] hover:bg-[#EAF1FC]"}`,
@@ -15519,6 +15520,10 @@ var vt = ({ hospitals: e, loadingHospitals: t, hospitalsError: n, userLocation: 
 														className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EAF1FC] text-[#12337F] text-xs font-extrabold tabular-nums",
 														children: [/* @__PURE__ */ (0, I.jsx)(N, { className: "w-3 h-3 shrink-0 text-[#E5242B]" }), at(e.distanceKm)]
 													}),
+													!e.has_emergency && !e.has_icu && !e.emergency_unconfirmed && !e.icu_unconfirmed && /* @__PURE__ */ (0, I.jsx)("span", {
+														className: "px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#64748B] text-[11px] font-extrabold",
+														children: "عيادات تخصصية"
+													}),
 													e.has_emergency && /* @__PURE__ */ (0, I.jsx)("span", {
 														className: "px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#E5242B] text-[11px] font-extrabold",
 														children: "طوارئ"
@@ -15536,7 +15541,7 @@ var vt = ({ hospitals: e, loadingHospitals: t, hospitalsError: n, userLocation: 
 													})
 												]
 											}),
-											/* @__PURE__ */ (0, I.jsxs)("div", {
+											(e.has_icu || e.has_emergency) && /* @__PURE__ */ (0, I.jsxs)("div", {
 												className: "mt-1.5 rounded-xl bg-[#F3F7FD] border border-[#D4E1F7] px-2.5 py-1.5 space-y-0.5",
 												children: [e.icu_price_per_day > 0 ? /* @__PURE__ */ (0, I.jsxs)("p", {
 													className: "text-xs font-extrabold text-[#12337F] tabular-nums",
@@ -17684,9 +17689,10 @@ var Ht = (e, t, n, r, i, a, o, s, c) => ({
 	has_icu: c,
 	source: "seed"
 }), Ut = [
-	Ht(1, "مستشفى الملك فيصل", "فيصل، الجيزة - 44 شارع الملك فيصل", 29.992, 31.1396, 0, 0, !0, !0),
-	Ht(2, "Health Plus Medical Center", "الدقي - 48 شارع البطل أحمد عبد العزيز", 30.0541, 31.2046, 0, 0, !0, !0),
-	Ht(3, "دار الطب", "الدقي - 5 شارع عمان", 30.0399, 31.1961, 0, 0, !0, !0)
+	Ht(1, "مستشفى الملك فيصل", "فيصل، الجيزة - 440 شارع الملك فيصل، أبو قتادة", 30.0131388, 31.1972253, 0, 0, !0, !0),
+	Ht(2, "Health Plus Medical Center", "الدقي - 48 شارع البطل أحمد عبد العزيز", 30.0539416, 31.2048147, 0, 0, !0, !0),
+	Ht(3, "دار الطب", "الدقي - 5 شارع عمان", 30.0399572, 31.1958118, 0, 0, !0, !0),
+	Ht(4, "عيادات المودة وسط البلد", "وسط البلد - شارع فهمي، ميدان الفلكي، باب اللوق", 30.0446185, 31.24121, 0, 0, !1, !1)
 ], Wt = window.fetch.bind(window);
 window.fetch = ((e, t) => {
 	let n = typeof e == "string" ? e : e.url;
