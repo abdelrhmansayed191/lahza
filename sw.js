@@ -1,6 +1,6 @@
 // لحظة service worker: offline app shell + fast repeat loads.
 // API calls always go to the network (live hospital data).
-const CACHE = 'lahza-v10';
+const CACHE = 'lahza-v11';
 const CORE = [
   './',
   './index.html',
