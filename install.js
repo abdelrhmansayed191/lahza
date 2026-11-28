@@ -153,10 +153,10 @@
   });
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    setTimeout(start, 2600);
+    setTimeout(start, 3400);
   } else {
     window.addEventListener('load', function () {
-      setTimeout(start, 2600);
+      setTimeout(start, 3400);
     });
   }
 })();

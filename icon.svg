@@ -1,1 +1,32 @@
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" fill="#12337F"/><path d="M96 340h110l28-40 40 80 30-40h112" stroke="#E5242B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#2A5FD3"/>
+      <stop offset="1" stop-color="#0C2360"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FF464C"/>
+      <stop offset="1" stop-color="#C40E18"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#5B93FF"/>
+      <stop offset="1" stop-color="#1B49B0"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#04102E" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <g fill="url(#blue)">
+      <rect x="68" y="80" width="114" height="40" rx="20"/>
+      <rect x="105" y="43" width="40" height="114" rx="20"/>
+    </g>
+    <g fill="url(#red)">
+      <rect x="18" y="60" width="114" height="40" rx="20"/>
+      <rect x="55" y="23" width="40" height="114" rx="20"/>
+    </g>
+  </g>
+  <path d="M26 100 H70 L80 76 L95 126 L110 64 L122 108 L131 100 H174"
+        fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
