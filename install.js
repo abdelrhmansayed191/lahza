@@ -150,14 +150,29 @@
   }
 
   function whenSplashGone(cb) {
-    var tries = 0;
+    var startedAt = Date.now();
+    var seenSplash = false;
     (function tick() {
-      if (!splashVisible() || tries > 25) {
+      var vis = splashVisible();
+      if (vis) seenSplash = true;
+      if (seenSplash && !vis) {
         cb();
         return;
       }
-      tries++;
-      setTimeout(tick, 400);
+      // React may not have painted the splash yet: give it a moment before deciding there is none.
+      if (!seenSplash && Date.now() - startedAt < 2500) {
+        setTimeout(tick, 150);
+        return;
+      }
+      if (!seenSplash) {
+        cb();
+        return;
+      }
+      if (Date.now() - startedAt > 15000) {
+        cb();
+        return;
+      }
+      setTimeout(tick, 300);
     })();
   }
 
