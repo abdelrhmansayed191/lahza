@@ -136,6 +136,7 @@
 
   // شاشة البداية بتغطي الشاشة؛ نستنى لحد ما تختفي قبل ما نظهر زر التثبيت.
   function splashVisible() {
+    if (document.documentElement.getAttribute('data-lahza-splash') === '1') return true;
     try {
       var els = document.body.getElementsByTagName('*');
       for (var i = 0; i < els.length; i++) {

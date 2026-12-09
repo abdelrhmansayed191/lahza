@@ -15,6 +15,7 @@ Error generating stack: `+e.message+`
     window.setTimeout(finish,t?500:3600);
   },[finish]);
   (0,x.useEffect)(()=>{let e=window.setTimeout(arm,1600);return()=>window.clearTimeout(e)},[arm]);
+  (0,x.useEffect)(()=>{try{document.documentElement.dataset.lahzaSplash=`1`}catch{}return()=>{try{delete document.documentElement.dataset.lahzaSplash}catch{}}},[]);
   return (0,F.jsxs)(`div`,{dir:`rtl`,role:`status`,"aria-label":`جاري تحميل تطبيق لحظة`,onClick:finish,style:{position:`fixed`,inset:0,zIndex:2147482e3,overflow:`hidden`,background:`#08183C`,color:`#fff`,fontFamily:Re,opacity:+!t,pointerEvents:t?`none`:`auto`,transition:`opacity 700ms ease`,cursor:`pointer`,userSelect:`none`},children:[
     (0,F.jsx)(`img`,{src:Le,alt:``,decoding:`async`,fetchPriority:`high`,onLoad:()=>{a(!0),arm()},onError:()=>arm(),style:{position:`absolute`,inset:0,width:`100%`,height:`100%`,objectFit:`cover`,objectPosition:`center 56%`,opacity:r?1:0,transform:r?`scale(1.02)`:`scale(1.09)`,transition:`opacity 1100ms ease, transform 7000ms ease-out`}}),
     (0,F.jsx)(`div`,{"aria-hidden":`true`,style:{position:`absolute`,inset:0,background:`linear-gradient(180deg, rgba(6,19,48,0.94) 0%, rgba(6,19,48,0.72) 22%, rgba(6,19,48,0.18) 48%, rgba(6,19,48,0.28) 70%, rgba(6,19,48,0.92) 100%)`}}),
