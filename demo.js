@@ -12,7 +12,7 @@ Error generating stack: `+e.message+`
   let arm=(0,x.useCallback)(()=>{
     if(s.current)return;s.current=!0;
     let t=typeof window<`u`&&window.matchMedia&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
-    window.setTimeout(finish,t?500:3600);
+    window.setTimeout(finish,t?500:6300);
   },[finish]);
   (0,x.useEffect)(()=>{let e=window.setTimeout(arm,1600);return()=>window.clearTimeout(e)},[arm]);
   (0,x.useEffect)(()=>{try{document.documentElement.dataset.lahzaSplash=`1`}catch{}return()=>{try{delete document.documentElement.dataset.lahzaSplash}catch{}}},[]);
